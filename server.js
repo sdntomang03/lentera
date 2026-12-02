@@ -15,7 +15,7 @@
 //   LARAVEL_API_URL      - origin of the Database
 //   PORT                 - port to listen on (most Node.js hosts inject this automatically)
 
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express from 'express';
 import http from 'http';
 import https from 'https';
@@ -24,6 +24,8 @@ import { fileURLToPath } from 'url';
 import { generateDailyTip, generateEndziReply, generateLearningContent } from './server/aiHandlers.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '.env') });
+
 const distDir = path.join(__dirname, 'dist');
 
 const app = express();
